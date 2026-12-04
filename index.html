@@ -1,0 +1,474 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XV Años · Heidy Sofía Ortega Alban</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="XV Años · Heidy Sofía — 26 Dic 2026" />
+  <meta property="og:description" content="Mis XV años son más especiales contigo. Confirma tu asistencia." />
+  <!-- TODO foto: reemplazar imagen de vista previa (og:image) por la portada real -->
+  <meta property="og:image"       content="img/fotos/Img (2).jpeg" />
+  <meta name="theme-color"        content="#A8D8C0" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Preload hero — imagen crítica above the fold -->
+  <!-- TODO foto: portada -->
+  <link rel="preload" as="image" href="img/fotos/Img (2).jpeg" fetchpriority="high" />
+</head>
+<body>
+
+  <!-- Símbolos SVG propios para divisores (lazo, destello, pluma) -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-bow" viewBox="0 0 60 34">
+      <path d="M30 17C22 4 6 3 5 12 4 22 20 22 30 17Z"/>
+      <path d="M30 17C38 4 54 3 55 12 56 22 40 22 30 17Z"/>
+      <circle cx="30" cy="17" r="3.4" fill="currentColor"/>
+      <path d="M28 20 23 32M32 20 37 32" fill="none"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 20 20">
+      <path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/>
+    </symbol>
+    <symbol id="i-feather" viewBox="0 0 24 60">
+      <path d="M12 2C21 14 21 36 12 57 3 36 3 14 12 2Z"/>
+      <path d="M12 10V58M12 22 18 17M12 31 18 26M12 40 17 35M12 22 6 17M12 31 6 26M12 40 7 35" fill="none"/>
+    </symbol>
+  </svg>
+
+  <!-- ══════════════════════════════
+       NAVBAR
+  ══════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Menú principal">
+    <div class="nav-logo"><span data-xv="name-short">Heli</span> · XV</div>
+
+    <div class="nav-links" role="list">
+      <a href="#detalles">Detalles</a>
+      <a href="#galeria">Galería</a>
+      <a href="#itinerario">Itinerario</a>
+      <a href="#confirmar">Confirmar</a>
+    </div>
+
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div class="nav-drawer" id="nav-drawer" role="dialog" aria-label="Menú móvil">
+    <a href="#detalles">Detalles</a>
+    <a href="#galeria">Galería</a>
+    <a href="#itinerario">Itinerario</a>
+    <a href="#confirmar">Confirmar</a>
+  </div>
+
+  <!-- ══════════════════════════════
+       HERO
+  ══════════════════════════════ -->
+  <section id="hero" aria-label="Portada">
+    <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
+    <!-- TODO foto: portada -->
+    <div
+      class="hero-bg"
+      style="background-image: url('img/fotos/Img (2).jpeg')"
+      role="img"
+      aria-label="Foto de Heli"
+    ></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <p class="hero-pre">Te invita a celebrar sus</p>
+      <h1 class="hero-xv">XV Años</h1>
+      <h2 class="hero-name">
+        <span data-xv="name-first">Heidy Sofía</span><br />
+        <span data-xv="name-last">Ortega Alban</span>
+      </h2>
+
+      <div class="hero-sep" aria-hidden="true">
+        <span class="hero-sep-line"></span>
+        <span class="hero-sep-icon">✦</span>
+        <span class="hero-sep-line"></span>
+      </div>
+
+      <p class="hero-date">26 · Diciembre · 2026</p>
+      <a href="#detalles" class="hero-cta">Descubrir</a>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown-wrapper" aria-label="Cuenta regresiva">
+      <div class="cd-item">
+        <span class="cd-num" id="cd-days">00</span>
+        <span class="cd-label">Días</span>
+      </div>
+      <span class="cd-sep" aria-hidden="true">:</span>
+      <div class="cd-item">
+        <span class="cd-num" id="cd-hours">00</span>
+        <span class="cd-label">Horas</span>
+      </div>
+      <span class="cd-sep" aria-hidden="true">:</span>
+      <div class="cd-item">
+        <span class="cd-num" id="cd-minutes">00</span>
+        <span class="cd-label">Minutos</span>
+      </div>
+      <span class="cd-sep" aria-hidden="true">:</span>
+      <div class="cd-item">
+        <span class="cd-num" id="cd-seconds">00</span>
+        <span class="cd-label">Segundos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       FRASE — mensaje de la quinceañera
+  ══════════════════════════════ -->
+  <section id="frase" class="section section-pink" aria-label="Mensaje de Heli">
+    <div class="orn orn--stars reveal" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+    <div class="quote-block reveal">
+      <span class="quote-mark open">&#8220;</span>
+      <p class="quote-text">Con profunda gratitud a Dios y a mis padres, tengo el honor de invitarte a mis XV años, una noche en la que un sueño se convierte en realidad. Gracias por ser parte de mi vida y por acompañarme en este momento tan especial, pues tu presencia será el regalo más valioso de esta celebración.</p>
+      <span class="quote-mark close">&#8221;</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       PADRINOS
+  ══════════════════════════════ -->
+  <section id="padres" class="section section-white" aria-label="Padrinos de la quinceañera">
+    <div class="padres-block">
+      <div class="orn orn--feather reveal" aria-hidden="true"><svg><use href="#i-feather"/></svg></div>
+      <p class="padres-intro reveal">Con la bendición de Dios,<br />mis Padrinos</p>
+
+      <div class="padres-grupo reveal reveal-d1">
+        <p class="padres-nombre">Eivar Ortega Muñoz</p>
+        <p class="padres-nombre">Karen Alban Buitron</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       CUENTA REGRESIVA — sección
+  ══════════════════════════════ -->
+  <section id="cuenta-regresiva" class="section section-pink" aria-label="Cuenta regresiva">
+    <div class="orn orn--light orn--stars reveal" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+    <p class="cr-fecha reveal">Sábado 26 · Diciembre</p>
+    <div class="cr-circles reveal reveal-d1" aria-label="Tiempo restante">
+      <div class="cr-item">
+        <div class="cr-circle"><span id="cr-days">00</span></div>
+        <span class="cr-label">DÍAS</span>
+      </div>
+      <div class="cr-item">
+        <div class="cr-circle"><span id="cr-hours">00</span></div>
+        <span class="cr-label">HORAS</span>
+      </div>
+      <div class="cr-item">
+        <div class="cr-circle"><span id="cr-minutes">00</span></div>
+        <span class="cr-label">MINS</span>
+      </div>
+      <div class="cr-item">
+        <div class="cr-circle"><span id="cr-seconds">00</span></div>
+        <span class="cr-label">SECS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       DETALLES — ceremonia y celebración
+  ══════════════════════════════ -->
+  <section id="detalles" class="section section-white" aria-label="Detalles del evento">
+
+    <!-- Ceremonia religiosa -->
+    <div class="event-card reveal">
+      <h2 class="event-card-title">Ceremonia religiosa</h2>
+
+      <div class="event-card-icon" aria-hidden="true">
+        <svg viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- cruz -->
+          <line x1="40" y1="4" x2="40" y2="22"/>
+          <line x1="33" y1="11" x2="47" y2="11"/>
+          <!-- techo -->
+          <path d="M22 44 L40 22 L58 44"/>
+          <!-- muros -->
+          <path d="M26 40 L26 84 L54 84 L54 40"/>
+          <!-- puerta -->
+          <path d="M34 84 L34 62 Q40 54 46 62 L46 84"/>
+          <!-- naves laterales -->
+          <path d="M26 56 L10 62 L10 84 L26 84"/>
+          <path d="M54 56 L70 62 L70 84 L54 84"/>
+          <line x1="4" y1="84" x2="76" y2="84"/>
+        </svg>
+      </div>
+
+      <div class="event-card-sep"></div>
+
+      <p class="event-card-date">Martes, 22 de Diciembre · 2026</p>
+      <p class="event-card-time">5:00 PM</p>
+      <p class="event-card-venue" style="margin-bottom:2.2rem">Iglesia La Ermita</p>
+      <!-- TODO ciudad / dirección de la iglesia -->
+
+      <!-- TODO maps real: reemplazar por el link real de Google Maps de la iglesia -->
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Iglesia+La+Ermita"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outline-pill"
+        aria-label="Abrir ubicación de la iglesia en Google Maps"
+      > Ir a Google Maps</a>
+    </div>
+
+    <!-- Celebración -->
+    <div class="event-card event-card--next reveal">
+      <h2 class="event-card-title">Celebración</h2>
+
+      <div class="event-card-icon" aria-hidden="true">
+        <svg viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- corazón -->
+          <path d="M40 18 C40 18 34 11 27 14 C20 17 21 26 40 35 C59 26 60 17 53 14 C46 11 40 18 40 18Z"/>
+          <!-- piso 1 (arriba) -->
+          <rect x="26" y="35" width="28" height="14" rx="3"/>
+          <!-- piso 2 (medio) -->
+          <rect x="16" y="49" width="48" height="16" rx="3"/>
+          <!-- piso 3 (base) -->
+          <rect x="8"  y="65" width="64" height="18" rx="3"/>
+          <!-- pedestal -->
+          <line x1="4"  y1="84" x2="76" y2="84"/>
+          <rect x="28" y="84" width="24" height="5" rx="2"/>
+        </svg>
+      </div>
+
+      <div class="event-card-sep"></div>
+
+      <p class="event-card-date">Sábado, 26 de Diciembre · 2026</p>
+      <p class="event-card-time">7:00 PM</p>
+      <p class="event-card-venue">Salón de eventos Quinta Real</p>
+      <!-- TODO ciudad -->
+      <p class="event-card-address">Calle 5 #20-50</p>
+
+      <!-- TODO maps real: reemplazar por el link real de Google Maps del salón -->
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+de+eventos+Quinta+Real+Calle+5+%2320-50"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outline-pill"
+        aria-label="Abrir ubicación del salón en Google Maps"
+      > Ir a Google Maps</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       GALERÍA
+  ══════════════════════════════ -->
+  <section id="galeria" class="section section-pink" aria-label="Galería de fotos">
+    <div class="section-header">
+      <div class="orn reveal" aria-hidden="true"><svg><use href="#i-bow"/></svg></div>
+      <p class="s-pre reveal">Momentos especiales</p>
+      <h2 class="s-title reveal reveal-d1">Galería</h2>
+      <div class="gold-bar reveal reveal-d2"></div>
+    </div>
+
+    <div class="gallery-grid" role="list">
+      <!-- TODO foto -->
+      <div class="gallery-item reveal reveal-d1" role="listitem" aria-label="Ver foto 1">
+        <img src="img/fotos/Img (1).jpeg" alt="Heli - foto 1" loading="lazy" decoding="async" />
+        <div class="gallery-overlay" aria-hidden="true"><span>✦</span></div>
+      </div>
+
+      <!-- TODO foto -->
+      <div class="gallery-item reveal reveal-d2" role="listitem" aria-label="Ver foto 2">
+        <img src="img/fotos/Img (3).jpeg" alt="Heli - foto 2" loading="lazy" decoding="async" />
+        <div class="gallery-overlay" aria-hidden="true"><span>✦</span></div>
+      </div>
+
+      <!-- TODO foto -->
+      <div class="gallery-item reveal reveal-d3" role="listitem" aria-label="Ver foto 3">
+        <img src="img/fotos/Img (4).jpeg" alt="Heli - foto 3" loading="lazy" decoding="async" />
+        <div class="gallery-overlay" aria-hidden="true"><span>✦</span></div>
+      </div>
+
+      <!-- TODO foto -->
+      <div class="gallery-item reveal reveal-d4" role="listitem" aria-label="Ver foto 4">
+        <img src="img/fotos/Img (5).jpeg" alt="Heli - foto 4" loading="lazy" decoding="async" />
+        <div class="gallery-overlay" aria-hidden="true"><span>✦</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       ITINERARIO
+  ══════════════════════════════ -->
+  <section id="itinerario" class="section" aria-label="Itinerario de la noche">
+    <div class="section-header">
+      <div class="orn orn--feather reveal" aria-hidden="true"><svg><use href="#i-feather"/></svg></div>
+      <p class="s-pre reveal">El programa de la noche</p>
+      <h2 class="s-title reveal reveal-d1">Itinerario</h2>
+      <div class="gold-bar reveal reveal-d2"></div>
+    </div>
+
+    <div class="timeline" role="list">
+
+      <div class="tl-item reveal" role="listitem">
+        <div class="tl-time">7:00 PM</div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-content">
+          <h4>Entrada de la Quinceañera</h4>
+          <p><span data-xv="name-short">Heli</span> llega para dar inicio a su gran noche</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal reveal-d1" role="listitem">
+        <div class="tl-time">8:30 PM</div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-content">
+          <h4>Vals</h4>
+          <p>Un baile lleno de emoción en honor a la quinceañera</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal reveal-d2" role="listitem">
+        <div class="tl-time">10:00 PM</div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-content">
+          <h4>Disfruten de la Fiesta</h4>
+          <p>¡A celebrar! Música y baile para el resto de la noche</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ola decorativa -->
+  <div class="wave-sep" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,75 C200,30 400,100 720,60 C1000,25 1260,85 1440,45 L1440,110 L0,110 Z"
+            fill="#A8D8C0" opacity="0.55"/>
+      <path d="M0,55 C250,15 550,90 900,50 C1150,20 1320,70 1440,30 L1440,110 L0,110 Z"
+            fill="#A8D8C0" opacity="0.35"/>
+      <path d="M0,42 C300,5 700,78 1050,38 C1250,12 1380,55 1440,22"
+            fill="none" stroke="#C9A96A" stroke-width="1.5" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <!-- ══════════════════════════════
+       CONFIRMAR ASISTENCIA
+  ══════════════════════════════ -->
+  <section id="confirmar" class="section section-white" aria-label="Confirmación de asistencia">
+    <div class="section-header">
+      <div class="orn reveal" aria-hidden="true"><svg><use href="#i-bow"/></svg></div>
+      <p class="s-pre reveal">¿Contamos contigo?</p>
+      <h2 class="s-title reveal reveal-d1">Confirmar Asistencia</h2>
+      <div class="gold-bar reveal reveal-d2"></div>
+    </div>
+
+    <p class="confirm-text reveal reveal-d3">
+      Por favor confirma tu asistencia antes del 15 de Diciembre de 2026
+    </p>
+
+    <div class="reveal reveal-d4" style="text-align:center">
+      <a
+        href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV%20A%C3%B1os%20Heidy%20Sof%C3%ADa&dates=20261226T190000%2F20261227T010000&ctz=America%2FBogota&details=XV%20A%C3%B1os%20de%20Heidy%20Sof%C3%ADa%20Ortega%20Alban&location=Sal%C3%B3n%20de%20eventos%20Quinta%20Real%2C%20Calle%205%20%2320-50"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-calendar"
+        aria-label="Agregar al calendario"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Agregar al calendario
+      </a>
+      <button class="btn-share" id="btn-share" aria-label="Compartir invitación">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Compartir invitación
+      </button>
+      <a
+        href="https://wa.me/573209635519?text=Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Heidy%20Sof%C3%ADa%20el%20s%C3%A1bado%2026%20de%20Diciembre%20de%202026"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-pink"
+        aria-label="Confirmar asistencia por WhatsApp"
+      >
+        <!-- WhatsApp icon -->
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Confirmar por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <footer>
+    <p class="footer-name" data-xv="name">Heidy Sofía Ortega Alban</p>
+    <p class="footer-date">26 · Diciembre · 2026</p>
+    <p class="footer-tagline">Con amor y alegría, celebramos tus XV años ✦</p>
+  </footer>
+
+  <div class="footer-credit">
+    <p>© 2026 · Desarrollado por <span>Juan Camilo Zarta Campo</span> &nbsp;|&nbsp; <span>GOLDEN PANDA</span></p>
+  </div>
+
+  <!-- ══════════════════════════════
+       LIGHTBOX
+  ══════════════════════════════ -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Galería ampliada">
+    <button class="lb-btn" id="lb-close" aria-label="Cerrar">✕</button>
+    <button class="lb-btn" id="lb-prev"  aria-label="Foto anterior">&#8249;</button>
+    <button class="lb-btn" id="lb-next"  aria-label="Foto siguiente">&#8250;</button>
+    <img id="lb-img" src="" alt="Foto ampliada de Heli" />
+  </div>
+
+  <!-- ══════════════════════════════
+       FLOATING — MUSIC
+  ══════════════════════════════ -->
+  <div class="music-widget" aria-label="Reproductor de música">
+    <audio id="bg-music" loop preload="auto">
+      <source src="audio/cancion.mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-btn" id="music-btn" aria-label="Reproducir música"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+  </div>
+
+  <!-- ══════════════════════════════
+       FLOATING — WHATSAPP
+  ══════════════════════════════ -->
+  <a
+    href="https://wa.me/573209635519"
+    data-xv-wa
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="Confirmar asistencia por WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script src="js/main.js"></script>
+  <script>
+  (function(){
+    const btn = document.getElementById('btn-share');
+    if (!btn) return;
+    const icon = btn.innerHTML;
+    btn.addEventListener('click', async () => {
+      const data = { title: 'XV Años · Heidy Sofía', text: 'Mis XV años son el 26 de diciembre de 2026. ¡Quiero que estés!', url: window.location.href };
+      if (navigator.share) {
+        try { await navigator.share(data); } catch(_) {}
+      } else {
+        try { await navigator.clipboard.writeText(window.location.href); } catch(_) {}
+        btn.textContent = '¡Link copiado!';
+        setTimeout(() => btn.innerHTML = icon, 2500);
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
