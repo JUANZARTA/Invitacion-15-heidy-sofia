@@ -1,0 +1,211 @@
+/* ============================================================
+   ESCENAS — apertura (sobre), escena fijada, parallax, flip,
+   confeti y transiciones. Lo activa js/escenas.js (+ animaciones.js).
+   Solo variables de styles.css (:root), sin colores nuevos.
+   Todo lo que oculta o bloquea cuelga de html.intro-on / html.anim-on;
+   sin esas clases la invitación se ve y se mueve como siempre.
+   ============================================================ */
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+:focus-visible { outline: 2px solid var(--mint-deep); outline-offset: 3px; }
+.hero-xv:focus { outline: none; }
+
+/* ---------- 1. APERTURA: sobre ---------- */
+.intro { display: none; }
+html.intro-on, html.intro-on body { overflow: hidden; overscroll-behavior: none; }
+html.intro-on .intro { display: grid; }
+
+.intro {
+  --env-w: min(78vw, 340px, 48vh);
+  --env-w: min(78vw, 340px, 48svh);
+  position: fixed; inset: 0; z-index: 3000;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 22%, var(--white), transparent 70%),
+    linear-gradient(180deg, var(--mint-mist) 0%, var(--mint-tint) 45%, var(--mint) 100%);
+}
+.intro .sparkles span { color: var(--champagne); }
+.intro .sparkles span:nth-child(n) { color: var(--champagne); }
+
+.intro-body {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  padding: 1rem;
+}
+.intro-pre {
+  font-family: var(--ff-serif); font-style: italic;
+  font-size: 1.1rem; letter-spacing: .2em; color: var(--muted);
+}
+.intro-xv {
+  font-family: var(--ff-script); font-weight: 400;
+  font-size: clamp(4rem, 17vw, 6.5rem); line-height: 1.05;
+  color: var(--mint-ink);
+}
+.intro-name {
+  font-family: var(--ff-display);
+  font-size: clamp(1.15rem, 5vw, 1.8rem);
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+.intro-btn {
+  display: flex; flex-direction: column; align-items: center;
+  background: none; border: 0; padding: 0; margin: 0;
+  font: inherit; color: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.intro-btn:disabled { cursor: default; }
+.intro-btn:focus-visible { outline: none; }
+.intro.is-opening .intro-btn { pointer-events: none; }
+
+.env {
+  position: relative;
+  width: var(--env-w);
+  height: calc(var(--env-w) * .65625);
+  margin-top: calc(var(--env-w) * .24);
+  perspective: 900px;
+}
+.intro.is-ready:not(.is-opening) .env { animation: envFloat 3.6s ease-in-out infinite; }
+@keyframes envFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+.env-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.env-back { z-index: 1; filter: drop-shadow(0 14px 18px rgba(47, 93, 78, .22)); }
+.env-back rect { fill: var(--mint-deep); }
+.env-front { z-index: 3; stroke: var(--mint-deep); stroke-width: 1.2; stroke-linejoin: round; }
+.env-front .l, .env-front .r { fill: var(--mint); }
+.env-front .b { fill: var(--mint-soft); }
+
+.env-letter {
+  position: absolute; z-index: 2;
+  left: 7%; right: 7%; top: 8%; bottom: 6%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
+  background: var(--pearl);
+  border: 1px solid var(--champagne-lt);
+  border-radius: 6px;
+}
+.env-star { width: calc(var(--env-w) * .06); height: calc(var(--env-w) * .06); fill: var(--champagne); }
+.env-xv { font-family: var(--ff-script); font-size: calc(var(--env-w) * .2); line-height: 1; color: var(--gold-ink); }
+
+.env-flap {
+  position: absolute; z-index: 4;
+  left: 0; right: 0; top: 0; height: 57.14%;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+.env-flap svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; stroke-linejoin: round; stroke-width: 1.2; }
+.env-flap .ff path { fill: var(--mint-soft); stroke: var(--mint-deep); }
+.env-flap .fb { transform: rotateY(180deg); }
+.env-flap .fb path { fill: var(--mint-tint); stroke: var(--mint-deep); }
+
+.env-seal {
+  position: absolute; z-index: 5;
+  width: calc(var(--env-w) * .2); height: auto;
+  left: calc(50% - var(--env-w) * .1);
+  top: calc(var(--env-w) * .312);
+  fill: var(--white); stroke: var(--champagne); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+  overflow: visible;
+}
+
+.intro-tap {
+  margin-top: 1.6rem;
+  font-family: var(--ff-sans); font-weight: 500; font-size: .78rem;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--sage-deep);
+  opacity: .35;
+  transition: opacity .6s var(--ease);
+}
+.intro.is-ready .intro-tap { opacity: 1; }
+.intro.is-ready:not(.is-opening) .intro-tap { animation: introTap 2.2s ease-in-out infinite; }
+@keyframes introTap { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+
+@media (max-height: 520px) {
+  .intro { --env-w: min(40vw, 260px, 44vh); --env-w: min(40vw, 260px, 44svh); }
+  .intro-pre { display: none; }
+  .intro-xv { font-size: 2.6rem; }
+  .intro-tap { margin-top: .8rem; }
+}
+
+/* ---------- 2. ESCENA FIJADA (portada + detalles) ---------- */
+.scene-veil {
+  position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 26%, var(--mint-deep), transparent 72%),
+    linear-gradient(180deg, var(--sage-night), var(--sage-deep));
+}
+.scene {
+  position: absolute; left: 0; right: 0; z-index: 3;
+  display: flex; flex-direction: column; overflow: hidden;
+  padding: 0 1.4rem; pointer-events: none;
+  text-align: center; color: var(--white);
+}
+.scene-in { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: .45rem; }
+.scene-kick { font-family: var(--ff-serif); font-style: italic; font-size: 1.05rem; letter-spacing: .22em; color: var(--mint); }
+.scene-quote {
+  max-width: 34rem;
+  font-family: var(--ff-serif); font-style: italic; font-weight: 500;
+  font-size: clamp(1.02rem, 3.7vw, 1.45rem); line-height: 1.55; color: var(--white);
+}
+.scene-orn { font-size: 1.1rem; line-height: 1; color: var(--champagne-lt); }
+.scene-date { font-family: var(--ff-display); font-size: clamp(1.02rem, 4vw, 1.45rem); letter-spacing: .08em; color: var(--white); }
+.scene-time { font-family: var(--ff-serif); font-weight: 600; font-size: clamp(1.4rem, 5vw, 1.9rem); letter-spacing: .14em; color: var(--champagne-lt); line-height: 1.2; }
+.scene-venue { font-family: var(--ff-serif); font-weight: 600; font-size: clamp(1.2rem, 4.4vw, 1.7rem); color: var(--white); line-height: 1.25; }
+.scene-on .hero-pre, .scene-on .hero-xv, .scene-on .hero-sep, .scene-on .hero-date, .scene-on .hero-cta { transition: none !important; }
+
+/* ---------- 3. PARALLAX: capas decorativas ---------- */
+.px-host { isolation: isolate; }
+.px-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.px-i { position: absolute; display: block; }
+.px-i svg { display: block; width: 100%; height: 100%; fill: currentColor; stroke: none; overflow: visible; }
+.px-w  { color: var(--white);        opacity: .55; }
+.px-m  { color: var(--mint);         opacity: .5; }
+.px-d  { color: var(--mint-deep);    opacity: .26; }
+.px-g  { color: var(--champagne);    opacity: .45; }
+.px-gl { color: var(--champagne-lt); opacity: .4; }
+.px-s  { color: var(--mint-soft);    opacity: .75; }
+
+/* ---------- 4. FLIP de la cuenta regresiva ---------- */
+.cr-circle.fl-on { position: relative; }
+.cr-circle.fl-on > span:not(.fl) { color: transparent; }
+.fl {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center; gap: .06em;
+  font-family: var(--ff-display); font-size: 2.3rem; line-height: 1; color: var(--pearl);
+  pointer-events: none;
+}
+@media (max-width: 480px) { .fl { font-size: 1.7rem; } }
+/* styles.css da estilo a todo `.cr-circle span` (min-width, tamaño...): se neutraliza para el tablero */
+.cr-circle .fl span { min-width: 0; font-size: inherit; line-height: inherit; text-align: inherit; color: inherit; font-family: inherit; }
+.fl-d { position: relative; width: .74em; height: 1.24em; perspective: 240px; }
+.fl-h { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: var(--sage); }
+.fl-t { top: 0; border-radius: .14em .14em 0 0; box-shadow: inset 0 -1px 0 var(--sage-night); transform-origin: 50% 100%; }
+.fl-b { bottom: 0; border-radius: 0 0 .14em .14em; transform-origin: 50% 0; }
+.fl-h b { position: absolute; left: 0; right: 0; height: 200%; display: flex; align-items: center; justify-content: center; font-weight: 400; }
+.fl-t b { top: 0; }
+.fl-b b { bottom: 0; }
+.fl-ft, .fl-fb { visibility: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; z-index: 2; }
+.fl-d.go .fl-ft, .fl-d.go .fl-fb { visibility: visible; will-change: transform; }
+
+/* ---------- 5. CONFETI ---------- */
+.fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3200; }
+
+/* ---------- 6. TRANSICIONES ---------- */
+.tw { display: inline-block; }
+.fl-sep {
+  position: absolute; left: 0; right: 0; top: -20px; z-index: 2;
+  width: min(240px, 64vw); height: 40px; margin: 0 auto; pointer-events: none;
+}
+.fl-sep svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fl-sep path, .fl-sep circle { fill: none; stroke: var(--champagne); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.fl-sep .lf { fill: var(--mint-soft); fill-opacity: 0; }
+.gal-depth .gallery-item { translate: 0 calc(var(--gy, 0) * 1px); scale: var(--gs, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro, .px-layer, .fl-sep, .scene, .scene-veil, .fx-canvas { display: none !important; }
+  html.intro-on, html.intro-on body { overflow: visible; }
+}

@@ -23,6 +23,18 @@
 
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/animaciones.css" />
+  <link rel="stylesheet" href="css/escenas.css" />
+
+  <!-- Pantalla de apertura: se muestra solo con JS y sin "movimiento reducido".
+       Si GSAP/animaciones no arrancan en 4.5 s, el vigilante la quita y la invitación se ve normal.
+       (Si pones APERTURA=false en js/escenas.js, ese archivo la quita al cargar.) -->
+  <script>
+  (function (d) { try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var r = d.documentElement; r.classList.add('intro-on');
+    setTimeout(function () { if (!window.__xvIntro) { r.classList.remove('intro-on'); window.__xvNoIntro = 1; } }, 4500);
+  } catch (e) {} })(document);
+  </script>
 
   <!-- Preload hero — imagen crítica above the fold -->
   <!-- TODO foto: portada -->
@@ -45,7 +57,51 @@
       <path d="M12 2C21 14 21 36 12 57 3 36 3 14 12 2Z"/>
       <path d="M12 10V58M12 22 18 17M12 31 18 26M12 40 17 35M12 22 6 17M12 31 6 26M12 40 7 35" fill="none"/>
     </symbol>
+    <!-- Flor y hoja para el parallax (decorativas) -->
+    <symbol id="i-flower" viewBox="0 0 64 64">
+      <g opacity=".6">
+        <ellipse cx="32" cy="15" rx="9" ry="14"/>
+        <ellipse cx="32" cy="15" rx="9" ry="14" transform="rotate(72 32 32)"/>
+        <ellipse cx="32" cy="15" rx="9" ry="14" transform="rotate(144 32 32)"/>
+        <ellipse cx="32" cy="15" rx="9" ry="14" transform="rotate(216 32 32)"/>
+        <ellipse cx="32" cy="15" rx="9" ry="14" transform="rotate(288 32 32)"/>
+      </g>
+      <circle cx="32" cy="32" r="6"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 64 64">
+      <path opacity=".7" d="M32 3C52 20 52 46 32 61 12 46 12 20 32 3Z"/>
+      <path d="M31 12H33V58H31Z"/>
+    </symbol>
   </svg>
+
+  <!-- ══════════════════════════════
+       APERTURA — sobre (solo se ve con html.intro-on, que pone js/escenas.js)
+  ══════════════════════════════ -->
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-xv intro-name">
+    <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
+    <div class="intro-body">
+      <p class="intro-pre">Te invita a celebrar sus</p>
+      <p class="intro-xv" id="intro-xv">XV Años</p>
+      <p class="intro-name" id="intro-name"><span data-xv="name-first">Heidy Sofía</span></p>
+      <button type="button" class="intro-btn" id="intro-btn" disabled>
+        <span class="env" aria-hidden="true">
+          <svg class="env-svg env-back" viewBox="0 0 320 210" preserveAspectRatio="none" focusable="false"><rect x="1" y="1" width="318" height="208" rx="10"/></svg>
+          <span class="env-letter"><svg class="env-star" viewBox="0 0 20 20" focusable="false"><use href="#i-star"/></svg><span class="env-xv">XV</span></span>
+          <svg class="env-svg env-front" viewBox="0 0 320 210" preserveAspectRatio="none" focusable="false">
+            <path class="l" d="M1 12 160 118 1 198Z"/>
+            <path class="r" d="M319 12 160 118 319 198Z"/>
+            <path class="b" d="M1 198 160 108 319 198V198Q319 209 308 209H12Q1 209 1 198Z"/>
+          </svg>
+          <span class="env-flap">
+            <svg class="ff" viewBox="0 0 320 120" preserveAspectRatio="none" focusable="false"><path d="M1 12Q1 1 12 1H308Q319 1 319 12L160 118Z"/></svg>
+            <svg class="fb" viewBox="0 0 320 120" preserveAspectRatio="none" focusable="false"><path d="M1 12Q1 1 12 1H308Q319 1 319 12L160 118Z"/></svg>
+          </span>
+          <svg class="env-seal" viewBox="0 0 60 34" focusable="false"><use href="#i-bow"/></svg>
+        </span>
+        <span class="intro-tap">Toca para abrir</span>
+      </button>
+    </div>
+  </div>
 
   <!-- ══════════════════════════════
        NAVBAR
@@ -455,6 +511,7 @@
 
   <script src="js/main.js"></script>
   <!-- Animaciones al scroll: si el CDN falla, la invitación se ve completa sin animar -->
+  <script defer src="js/escenas.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script defer src="js/animaciones.js"></script>

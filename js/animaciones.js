@@ -7,10 +7,13 @@ const ANIMACIONES_ACTIVAS = true;
 
 (function () {
   'use strict';
-  if (!ANIMACIONES_ACTIVAS) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // todo visible, sin animar
-  if (!window.gsap || !window.ScrollTrigger) return;                           // CDN caído: sin animaciones
-  if (performance.now() > 6000) return;                                        // CDN llegó tarde: no re-animar
+  // Cualquier salida temprana también quita la pantalla de apertura (js/escenas.js)
+  const FX = window.XVFx || null;
+  const bail = () => { if (FX) FX.skipIntro(); };
+  if (!ANIMACIONES_ACTIVAS) return bail();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return bail();   // todo visible, sin animar
+  if (!window.gsap || !window.ScrollTrigger) return bail();                           // CDN caído: sin animaciones
+  if (performance.now() > 6000) return bail();                                        // CDN llegó tarde: no re-animar
 
   const root = document.documentElement;
   const mobile = window.matchMedia('(max-width: 768px)').matches;
@@ -67,10 +70,13 @@ const ANIMACIONES_ACTIVAS = true;
     if (!h) return;
     orn($('.orn', h));
     reveal($('.s-pre', h), { y: 18, opacity: 0 }, { y: 0, opacity: 1, delay: 0.1 }, h);
-    const tFrom = { y: 26, opacity: 0, scale: 0.94 };
-    const tTo   = { y: 0, opacity: 1, scale: 1, duration: 1.1 * D, delay: 0.2 };
-    if (!lite) { tFrom.filter = 'blur(5px)'; tTo.filter = 'blur(0px)'; }   // desenfoque solo en títulos, solo en escritorio
-    reveal($('.s-title', h), tFrom, tTo, h);
+    const t = $('.s-title', h);
+    if (!(FX && FX.title(t, h))) {     // revelado por palabras (escenas.js); si está apagado, el de siempre
+      const tFrom = { y: 26, opacity: 0, scale: 0.94 };
+      const tTo   = { y: 0, opacity: 1, scale: 1, duration: 1.1 * D, delay: 0.2 };
+      if (!lite) { tFrom.filter = 'blur(5px)'; tTo.filter = 'blur(0px)'; }   // desenfoque solo en títulos, solo en escritorio
+      reveal(t, tFrom, tTo, h);
+    }
     bar($('.gold-bar', h), h);
   }
 
@@ -131,7 +137,10 @@ const ANIMACIONES_ACTIVAS = true;
     all.forEach(e => touched.add(e));
     [pre, xv, sep, date, cta].forEach(e => { if (e) e.style.transition = 'none'; });
 
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.1 });
+    // Si hay pantalla de apertura, la entrada de la portada espera a que el sobre se abra
+    const wait = !!(FX && FX.introPending());
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.1, paused: wait });
+    if (wait) FX.whenOpen(() => tl.play());
     tl.fromTo(pre, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 * D }, 0.1)
       .fromTo(xv, { y: 30, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 1.1 * D }, 0.3)
       .fromTo(chars, { y: 18, opacity: 0, scale: 0.85, rotation: 3 },
@@ -177,13 +186,16 @@ const ANIMACIONES_ACTIVAS = true;
         gsap.to(p, { rotation: '+=360', duration: rnd(6, 10), ease: 'none', repeat: -1, paused: true }));
     }
     hero.insertBefore(box, $('.hero-content'));
-    gsap.fromTo(box, { opacity: 0 }, { opacity: 1, duration: 2, delay: 2.2 });
+    const fin = gsap.fromTo(box, { opacity: 0 }, { opacity: 1, duration: 2, delay: 2.2, paused: !!(FX && FX.introPending()) });
+    if (FX) FX.whenOpen(() => fin.play());
     const set = on => {
       tweens.forEach(t => on ? t.resume() : t.pause());
       $$('.petal', box).forEach(p => { p.style.willChange = on ? 'transform' : ''; });
     };
     ScrollTrigger.create({
-      trigger: hero, start: 'top bottom', end: 'bottom top',
+      // activos mientras la portada se ve (incluida la escena fijada, que alarga su permanencia)
+      trigger: hero, start: 0,
+      end: () => { const p = ScrollTrigger.getAll().find(t => t.pin === hero); return (p ? p.end : 0) + hero.offsetHeight; },
       onToggle: s => set(s.isActive),
       onRefresh: s => set(s.isActive)
     });
@@ -214,6 +226,8 @@ const ANIMACIONES_ACTIVAS = true;
     reveal($$('.cr-item', sec), { y: 30, opacity: 0, scale: 0.8, rotation: -6 },
       { y: 0, opacity: 1, scale: 1, rotation: 0, stagger: 0.12, duration: 0.9 * D, ease: 'back.out(1.7)', delay: 0.25 }, $('.cr-circles', sec), { start: 'top 88%' });
 
+    // Si el flip de escenas.js está activo, él se encarga de voltear los dígitos
+    if (FX && FX.flipOn) return;
     // Giro corto de cada cifra al cambiar (solo mientras la sección está en pantalla)
     let visible = false;
     ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top', onToggle: s => { visible = s.isActive; } });
@@ -239,7 +253,8 @@ const ANIMACIONES_ACTIVAS = true;
       const sign = i % 2 ? 1 : -1;
       reveal(card, { y: 56, opacity: 0, rotation: 1.6 * sign, scale: 0.97 },
         { y: 0, opacity: 1, rotation: 0, scale: 1, duration: 1.05 * D }, card, { start: 'top 85%' });
-      reveal($$('.event-card-title, .event-card-date, .event-card-time, .event-card-venue, .event-card-address, .btn-outline-pill', card),
+      const own = FX && FX.title($('.event-card-title', card), card);
+      reveal($$((own ? '' : '.event-card-title, ') + '.event-card-date, .event-card-time, .event-card-venue, .event-card-address, .btn-outline-pill', card),
         { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.7 * D, delay: 0.3 }, card, { start: 'top 80%' });
       const svg = $('.event-card-icon svg', card);
       if (svg) {
@@ -308,6 +323,11 @@ const ANIMACIONES_ACTIVAS = true;
       // Destellos al tocar "Confirmar por WhatsApp" (no interfiere con el enlace)
       let layer = null;
       wa.addEventListener('click', e => {
+        if (FX && FX.canConfetti) {          // confeti en canvas (escenas.js): no toca el enlace
+          const r = wa.getBoundingClientRect();
+          FX.burst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2, 'wa');
+          return;
+        }
         if (lowEnd) return;
         if (!layer) {
           layer = document.createElement('div');
@@ -340,15 +360,29 @@ const ANIMACIONES_ACTIVAS = true;
   }
 
   /* ---------- Arranque con red de seguridad ---------- */
+  /* Recalcula ScrollTrigger (agrupado) tras cargar imágenes/fuentes y al girar o redimensionar.
+     Los bloques de escenas.js usan gsap.matchMedia: se reconstruyen solos al cambiar la orientación. */
+  let rt = 0;
+  const queueRefresh = ms => { clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), ms || 150); };
+  let lastW = innerWidth;
+  const onSize = () => { if (innerWidth !== lastW) { lastW = innerWidth; queueRefresh(250); } };   // ignora la barra de URL del celular (solo cambia el alto)
+
   root.classList.add('anim-on');
   try {
+    const ctx = { gsap, ScrollTrigger, mobile, lowEnd, lite, D, queueRefresh };
+    if (FX) FX.init(ctx);                        // apertura (sobre), flip y confeti
     hero(); frase(); padres(); cuenta(); detalles(); galeria(); itinerario(); ola(); confirmar(); pie();
-    const refresh = () => ScrollTrigger.refresh();
-    if (document.readyState === 'complete') setTimeout(refresh, 100);
-    else window.addEventListener('load', () => setTimeout(refresh, 100), { once: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(refresh, 50));
+    if (FX) FX.scroll(ctx);                      // escena fijada, parallax, separadores, galería con profundidad
+    if (document.readyState === 'complete') queueRefresh(100);
+    else window.addEventListener('load', () => queueRefresh(100), { once: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => queueRefresh(50));
+    $$('img').forEach(i => { if (!i.complete) i.addEventListener('load', () => queueRefresh(200), { once: true }); });
+    window.addEventListener('resize', onSize, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(onSize, 350), { passive: true });
   } catch (err) {
     // Si algo falla: se deshace todo y vuelve el sistema anterior (CSS), con todo visible.
+    window.removeEventListener('resize', onSize);
+    if (FX) { try { FX.destroy(); } catch (e) { /* ignora */ } }
     root.classList.remove('anim-on');
     ScrollTrigger.getAll().forEach(t => t.kill());
     gsap.globalTimeline.clear();
