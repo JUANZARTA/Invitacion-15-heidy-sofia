@@ -1,0 +1,91 @@
+/* ============================================================
+   ANIMACIONES AL HACER SCROLL (GSAP + ScrollTrigger)
+   Todo cuelga de html.anim-on: la clase la agrega js/animaciones.js
+   solo si GSAP cargó y el usuario no pidió movimiento reducido.
+   Sin esa clase, la invitación se ve y funciona como siempre.
+   Solo variables de styles.css (:root), sin colores nuevos.
+   ============================================================ */
+
+/* Apaga el sistema anterior (.reveal por CSS y entrada del hero por keyframes);
+   ahora lo anima GSAP. Si GSAP falla, el script quita la clase y vuelve todo. */
+.anim-on .reveal,
+.anim-on .reveal.visible { opacity: 1; transform: none; animation: none !important; }
+.anim-on .hero-pre,
+.anim-on .hero-xv,
+.anim-on .hero-sep,
+.anim-on .hero-date,
+.anim-on .hero-cta { animation: none; }
+.anim-on .hero-name { animation: none; opacity: 1; transform: none; position: relative; }
+
+/* Nombre letra por letra */
+.sp-word { display: inline-block; white-space: nowrap; }
+.sp-char { display: inline-block; }
+
+/* Destello que cruza el nombre */
+.hero-glint {
+  position: absolute;
+  left: 0; top: 50%;
+  margin: -.6em 0 0 -.5em;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--champagne-lt);
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 0 12px var(--white);
+}
+
+/* Líneas del separador del hero y de los ornamentos: se dibujan desde el centro */
+.anim-on .hero-sep-line { transform-origin: 100% 50%; }
+.anim-on .hero-sep-line:last-child { transform-origin: 0 50%; }
+.anim-on .orn::before { transform: scaleX(var(--d, 1)); transform-origin: 100% 50%; }
+.anim-on .orn::after  { transform: scaleX(var(--d, 1)); transform-origin: 0 50%; }
+
+/* Línea del itinerario: elemento real (transform) en lugar del ::before */
+.anim-on .timeline::before { display: none; }
+.tl-line {
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--mint-deep) 18%, var(--mint-deep) 82%, transparent);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+@media (max-width: 768px) { .tl-line { left: 14px; } }
+
+/* Pétalos de la portada (pocos) */
+.petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+.petal {
+  position: absolute;
+  top: 0; left: 0;
+  width: 10px; height: 14px;
+  border-radius: 0 100% 0 100%;
+  opacity: .8;
+}
+.petal.p0 { background: var(--mint-soft); }
+.petal.p1 { background: var(--champagne-lt); }
+.petal.p2 { background: var(--white); }
+
+/* Destellos al confirmar */
+.fx-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1500; }
+.fx-bit { position: absolute; left: 0; top: 0; line-height: 1; font-size: 15px; }
+.fx-bit.c1 { color: var(--champagne); }
+.fx-bit.c2 { color: var(--mint-deep); }
+.fx-bit.c3 { color: var(--mint); }
+.fx-bit.petal { width: 9px; height: 13px; font-size: 0; background: currentColor; opacity: 1; }
+
+/* Pulso suave del botón de confirmar (solo transform/opacity en un anillo) */
+.anim-on .btn-pink { position: relative; }
+.anim-on .btn-pink.is-pulsing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--mint-deep);
+  opacity: 0;
+  pointer-events: none;
+  animation: ringPulse 2.8s ease-out infinite;
+}
+@keyframes ringPulse {
+  0%   { opacity: .55; transform: scale(1); }
+  100% { opacity: 0;   transform: scale(1.08, 1.4); }
+}

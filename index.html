@@ -22,6 +22,7 @@
   />
 
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animaciones.css" />
 
   <!-- Preload hero — imagen crítica above the fold -->
   <!-- TODO foto: portada -->
@@ -453,6 +454,10 @@
   </a>
 
   <script src="js/main.js"></script>
+  <!-- Animaciones al scroll: si el CDN falla, la invitación se ve completa sin animar -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+  <script defer src="js/animaciones.js"></script>
   <script>
   (function(){
     const btn = document.getElementById('btn-share');
