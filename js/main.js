@@ -162,10 +162,10 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
    ============================================================ */
 // TODO foto: si cambian los nombres de archivo en la galería, actualizar también esta lista
 const GALLERY_SRCS = [
-  'img/fotos/Img (1).jpeg',
-  'img/fotos/Img (3).jpeg',
-  'img/fotos/Img (4).jpeg',
-  'img/fotos/Img (5).jpeg',
+  'img/fotos/vestido-menta.jpg',
+  'img/fotos/vestido-menta.jpg',
+  'img/fotos/vestido-menta.jpg',
+  'img/fotos/vestido-menta.jpg',
 ];
 
 let lbIndex    = 0;
