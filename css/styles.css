@@ -540,13 +540,14 @@ a   { text-decoration: none; color: inherit; }
 }
 .padres-grupo { margin-bottom: 1rem; }
 .padres-nombre {
-  font-family: var(--ff-display);
-  font-size: 1.4rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-family: var(--ff-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: .02em;
+  text-transform: none;
   color: var(--sage-deep);
-  -webkit-text-stroke: .3px currentColor;
-  line-height: 1.8;
+  line-height: 1.5;
 }
 
 /* ============================================================
@@ -901,6 +902,23 @@ a   { text-decoration: none; color: inherit; }
   font-weight: 600;
   color: var(--sage-deep);
   line-height: 1.7;
+}
+
+/* Vestuario — muestras de color */
+.swatches { display: flex; justify-content: center; gap: 2rem; margin-top: 1.4rem; }
+.swatch { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.swatch-dot {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--emerald-vv), var(--shadow-mint);
+}
+.swatch-dot--mint  { background: #A8D8C0; }
+.swatch-dot--green { background: #2E8B6A; }
+.swatch-name {
+  font-family: var(--ff-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--sage-deep);
 }
 
 /* ola / tul decorativo */
