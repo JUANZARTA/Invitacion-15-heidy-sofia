@@ -9,8 +9,7 @@
   <meta property="og:type"        content="website" />
   <meta property="og:title"       content="XV Años · Heidy Sofía — 26 Dic 2026" />
   <meta property="og:description" content="Mis XV años son más especiales contigo. Confirma tu asistencia." />
-  <!-- TODO foto: reemplazar imagen de vista previa (og:image) por la portada real -->
-  <meta property="og:image"       content="img/fotos/vestido-menta.jpg" />
+  <meta property="og:image"       content="img/fotos/portada.jpg" />
   <meta name="theme-color"        content="#A8D8C0" />
 
   <!-- Google Fonts -->
@@ -37,8 +36,7 @@
   </script>
 
   <!-- Preload hero — imagen crítica above the fold -->
-  <!-- TODO foto: portada -->
-  <link rel="preload" as="image" href="img/fotos/vestido-menta.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="img/fotos/portada.jpg" fetchpriority="high" />
 </head>
 <body>
 
@@ -134,17 +132,17 @@
   ══════════════════════════════ -->
   <section id="hero" aria-label="Portada">
     <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
-    <!-- TODO foto: portada -->
     <div
       class="hero-bg"
-      style="background-image: url('img/fotos/vestido-menta.jpg')"
+      style="background-image: url('img/fotos/portada.jpg')"
       role="img"
       aria-label="Foto de Heli"
     ></div>
     <div class="hero-overlay" aria-hidden="true"></div>
 
+    <p class="hero-pre">Te invita a celebrar sus</p>
+
     <div class="hero-content">
-      <p class="hero-pre">Te invita a celebrar sus</p>
       <h1 class="hero-xv">XV Años</h1>
       <h2 class="hero-name">
         <span data-xv="name-first">Heidy Sofía</span><br />
@@ -192,7 +190,7 @@
     <div class="orn orn--stars reveal" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
     <div class="quote-block reveal">
       <span class="quote-mark open">&#8220;</span>
-      <p class="quote-text">Con profunda gratitud a Dios y a mis padres, tengo el honor de invitarte a mis XV años, una noche en la que un sueño se convierte en realidad. Gracias por ser parte de mi vida y por acompañarme en este momento tan especial, pues tu presencia será el regalo más valioso de esta celebración.</p>
+      <p class="quote-text">Ha llegado el gran día de celebrar mis 15 años. Doy gracias a Dios y a mis padres, que han hecho realidad este sueño tan anhelado. Quiero compartir con ustedes este día tan especial para que celebremos juntos esta noche mágica. ¡Los esperamos!</p>
       <span class="quote-mark close">&#8221;</span>
     </div>
   </section>
@@ -200,14 +198,14 @@
   <!-- ══════════════════════════════
        PADRINOS
   ══════════════════════════════ -->
-  <section id="padres" class="section section-white" aria-label="Padrinos de la quinceañera">
+  <section id="padres" class="section section-white" aria-label="Padres de la quinceañera">
     <div class="padres-block">
       <div class="orn orn--feather reveal" aria-hidden="true"><svg><use href="#i-feather"/></svg></div>
-      <p class="padres-intro reveal">Con la bendición de Dios,<br />mis Padrinos</p>
+      <p class="padres-intro reveal">Con la bendición de Dios,<br />mis Padres</p>
 
       <div class="padres-grupo reveal reveal-d1">
-        <p class="padres-nombre">Eivar Ortega Muñoz</p>
-        <p class="padres-nombre">Karen Alban Buitron</p>
+        <p class="padres-nombre">Eivar Guillermo Ortega Muñoz</p>
+        <p class="padres-nombre">Karen Alban Buitrón</p>
       </div>
     </div>
   </section>
@@ -333,27 +331,23 @@
     </div>
 
     <div class="gallery-grid" role="list">
-      <!-- TODO foto -->
       <div class="gallery-item reveal reveal-d1" role="listitem" aria-label="Ver foto 1">
-        <img src="img/fotos/vestido-menta.jpg" alt="Heli - foto 1" loading="lazy" decoding="async" />
+        <img src="img/fotos/portada.jpg" alt="Heli - foto 1" loading="lazy" decoding="async" />
         <div class="gallery-overlay" aria-hidden="true"><span>✦</span></div>
       </div>
 
-      <!-- TODO foto -->
       <div class="gallery-item reveal reveal-d2" role="listitem" aria-label="Ver foto 2">
-        <img src="img/fotos/vestido-menta.jpg" alt="Heli - foto 2" loading="lazy" decoding="async" />
+        <img src="img/fotos/galeria-2.jpg" alt="Heli - foto 2" loading="lazy" decoding="async" />
         <div class="gallery-overlay" aria-hidden="true"><span>✦</span></div>
       </div>
 
-      <!-- TODO foto -->
       <div class="gallery-item reveal reveal-d3" role="listitem" aria-label="Ver foto 3">
-        <img src="img/fotos/vestido-menta.jpg" alt="Heli - foto 3" loading="lazy" decoding="async" />
+        <img src="img/fotos/galeria-3.jpg" alt="Heli - foto 3" loading="lazy" decoding="async" />
         <div class="gallery-overlay" aria-hidden="true"><span>✦</span></div>
       </div>
 
-      <!-- TODO foto -->
       <div class="gallery-item reveal reveal-d4" role="listitem" aria-label="Ver foto 4">
-        <img src="img/fotos/vestido-menta.jpg" alt="Heli - foto 4" loading="lazy" decoding="async" />
+        <img src="img/fotos/galeria-4.jpg" alt="Heli - foto 4" loading="lazy" decoding="async" />
         <div class="gallery-overlay" aria-hidden="true"><span>✦</span></div>
       </div>
     </div>
@@ -399,6 +393,35 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       OBSEQUIOS — lluvia de sobres (cortesía)
+  ══════════════════════════════ -->
+  <section id="regalos" class="section" aria-label="Información de obsequios">
+    <div class="section-header">
+      <div class="orn orn--stars reveal" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+      <p class="s-pre reveal">Con tu presencia ya es suficiente</p>
+      <h2 class="s-title reveal reveal-d1">Obsequios</h2>
+      <div class="gold-bar reveal reveal-d2"></div>
+    </div>
+
+    <div class="gift-card reveal reveal-d3">
+      <div class="gift-icon" aria-hidden="true">
+        <svg viewBox="0 0 72 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="3" y="10" width="66" height="42" rx="5"/>
+          <path d="M3 18 L36 38 L69 18"/>
+          <path d="M36 24 C36 24 27 16.5 27 11.5 C27 7.8 29.7 5.5 36 9.5 C42.3 5.5 45 7.8 45 11.5 C45 16.5 36 24 36 24Z" fill="currentColor" fill-opacity=".25"/>
+        </svg>
+      </div>
+      <h3>Lluvia de Sobres</h3>
+      <p>
+        Si deseas tener un detalle con <span data-xv="name-short">Heli</span>,<br />
+        una lluvia de sobres será recibida con mucho cariño.<br />
+        Tu presencia es el mejor regalo.
+      </p>
+      <!-- TODO datos sobres: pedir a la clienta (Nequi / cuenta / etc.). Mostrar aquí solo cuando estén confirmados. -->
     </div>
   </section>
 

@@ -160,12 +160,11 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 /* ============================================================
    GALLERY LIGHTBOX
    ============================================================ */
-// TODO foto: si cambian los nombres de archivo en la galería, actualizar también esta lista
 const GALLERY_SRCS = [
-  'img/fotos/vestido-menta.jpg',
-  'img/fotos/vestido-menta.jpg',
-  'img/fotos/vestido-menta.jpg',
-  'img/fotos/vestido-menta.jpg',
+  'img/fotos/portada.jpg',
+  'img/fotos/galeria-2.jpg',
+  'img/fotos/galeria-3.jpg',
+  'img/fotos/galeria-4.jpg',
 ];
 
 let lbIndex    = 0;
